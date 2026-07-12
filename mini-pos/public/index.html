@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mini POS System</title>
+    <link rel="stylesheet" href="/vendor/pico/pico.min.css">
+    <link rel="stylesheet" href="/styles/app.css">
+</head>
+<body>
+    <div class="app-layout">
+        <nav class="sidebar">
+            <header>
+                <h3>Mini POS</h3>
+            </header>
+            <ul>
+                <li><a href="#" data-page="dashboard" class="active">Dashboard</a></li>
+                <li><a href="#" data-page="products">Produk</a></li>
+                <li><a href="#" data-page="categories">Kategori</a></li>
+                <li><a href="#" data-page="suppliers">Supplier</a></li>
+                <li><a href="#" data-page="inventory">Inventori</a></li>
+                <li><a href="#" data-page="transactions">Transaksi</a></li>
+                <li><a href="#" data-page="reports">Laporan</a></li>
+                <li id="nav-users" style="display: none;"><a href="#" data-page="users">Pengguna</a></li>
+            </ul>
+            <footer>
+                <small id="user-info">Kasir: -</small>
+                <a href="#" id="btn-theme">🌙 Dark Mode</a>
+                <a href="#" id="btn-logout">Logout</a>
+            </footer>
+        </nav>
+
+        <main class="content" id="main-content">
+            <!-- Konten halaman di-render secara dinamis di sini-->
+        </main>
+    </div>
+
+    <!--
+        renderer.bundle.js = hasil bundling esbuild (semua import digabung
+        jadi 1 file browser-compatible). Disajikan oleh Express dari /dist.
+    -->
+    <script src="/dist/renderer.bundle.js"></script>
+</body>
+</html>

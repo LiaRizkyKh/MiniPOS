@@ -1,0 +1,133 @@
+<section>
+    <header>
+        <hgroup>
+            <h2>Manajemen Produk</h2>
+            <p>Kelola data produk Mini POS</p>
+        </hgroup>
+    </header>
+
+    <div class="search-bar grid">
+        <input type="search" id="product-search" placeholder="Cari produk (nama/SKU)...">
+        <select id="product-category-filter" aria-label="Filter kategori">
+            <option value="">Semua Kategori</option>
+        </select>
+    </div>
+
+    <details id="product-form-container">
+        <summary role="button" class="outline">Tambah Produk Baru</summary>
+        <form id="product-form">
+            <div class="grid">
+                <label>
+                    SKU *
+                    <input type="text" name="sku" id="sku" required placeholder="Contoh SKU AA001">
+                </label>
+                <label>
+                    Nama Produk *
+                    <input type="text" name="name" id="name" required placeholder="Nama Produk">
+                </label>
+            </div>
+            <div class="grid">
+                <label>
+                    Kategori *
+                    <select name="categoryId" id="category-select" required>
+                        <option value="">-- Pilih Kategori --</option>
+                    </select>
+                </label>
+                <label>
+                    Harga (Rp) *
+                    <input type="number" id="price" name="price" required min="1" placeholder="Harga contoh '1000'">
+                </label>
+                <label>
+                    Stok *
+                    <input type="number" name="stock" id="stock" required min="0" placeholder="Stok contoh '20'">
+                </label>
+                <label>
+                    Min. Stok *
+                    <input type="number" name="minStock" id="min-stock" required min="0" value="5" placeholder="Batas minimum">
+                </label>
+            </div>
+            <label>
+                Deskripsi
+                <textarea name="description" id="description" rows="3" placeholder="Deskripsi produk (opsional)"></textarea>
+            </label>
+            <div class="grid">
+                <button type="submit">Simpan</button>
+                <button type="reset" class="outline">Reset</button>
+            </div>
+        </form>
+    </details>
+
+    <div id="product-message" role="alert" style="display: none;"></div>
+
+    <!-- Edit Product Dialog (popup modal) -->
+    <dialog id="product-edit-dialog">
+        <article style="min-width: min(640px, 90vw);">
+            <header>
+                <h3 style="margin: 0;">Edit Produk</h3>
+            </header>
+
+            <div id="product-edit-message" role="alert" style="display: none;"></div>
+
+            <form id="product-edit-form">
+                <input type="hidden" name="id" value="">
+                <div class="grid">
+                    <label>
+                        SKU (tidak bisa diubah)
+                        <input type="text" name="sku" readonly>
+                    </label>
+                    <label>
+                        Nama Produk *
+                        <input type="text" name="name" required placeholder="Nama Produk">
+                    </label>
+                </div>
+                <div class="grid">
+                    <label>
+                        Kategori *
+                        <select name="categoryId" id="edit-category-select" required>
+                            <option value="">-- Pilih Kategori --</option>
+                        </select>
+                    </label>
+                    <label>
+                        Harga (Rp) *
+                        <input type="number" name="price" required min="1">
+                    </label>
+                    <label>
+                        Stok *
+                        <input type="number" name="stock" required min="0">
+                    </label>
+                    <label>
+                        Min. Stok *
+                        <input type="number" name="minStock" required min="0">
+                    </label>
+                </div>
+                <label>
+                    Deskripsi
+                    <textarea name="description" rows="3" placeholder="Deskripsi produk (opsional)"></textarea>
+                </label>
+                <footer class="grid">
+                    <button type="submit">Simpan</button>
+                    <button type="button" id="btn-edit-cancel" class="secondary outline">Batal</button>
+                </footer>
+            </form>
+        </article>
+    </dialog>
+
+    <figure>
+        <table role="grid">
+            <thead>
+                <tr>
+                    <th>SKU</th>
+                    <th>Nama</th>
+                    <th>Kategori</th>
+                    <th>Harga</th>
+                    <th>Stok</th>
+                    <th>Min. Stok</th>
+                    <th>Aksi</th>
+                </tr>
+            </thead>
+            <tbody id="product-table-body">
+                <!-- Rows di render oleh ProductView -->
+            </tbody>
+        </table>
+    </figure>
+</section>

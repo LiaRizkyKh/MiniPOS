@@ -1,0 +1,183 @@
+<section>
+    <header>
+        <hgroup>
+            <h2>Inventori</h2>
+            <p>Penerimaan stok, penyesuaian, dan riwayat pergerakan stok (Topik B)</p>
+        </hgroup>
+    </header>
+
+    <div id="inventory-message" role="alert" style="display: none;"></div>
+
+    <!-- ============ PERLU RESTOCK (stok <= min_stock) ============ -->
+    <article>
+        <header><strong>⚠️ Perlu Restock (stok ≤ batas minimum)</strong></header>
+        <figure>
+            <table role="grid">
+                <thead>
+                    <tr>
+                        <th>SKU</th>
+                        <th>Produk</th>
+                        <th>Stok</th>
+                        <th>Min. Stok</th>
+                        <th>Aksi</th>
+                    </tr>
+                </thead>
+                <tbody id="low-stock-table-body">
+                    <!-- Rows di-render oleh InventoryView -->
+                </tbody>
+            </table>
+        </figure>
+    </article>
+
+    <!-- ============ B.6: STOCK VALUATION REPORT ============ -->
+    <article>
+        <header><strong>💰 Nilai Inventori (Stock Valuation)</strong></header>
+        <p>
+            Total nilai: <strong id="valuation-total">Rp 0</strong>
+            — <span id="valuation-summary">0 produk aktif, 0 unit</span>
+        </p>
+        <figure>
+            <table role="grid">
+                <thead>
+                    <tr>
+                        <th>Kategori</th>
+                        <th>Jumlah Produk</th>
+                        <th>Total Unit</th>
+                        <th>Nilai (Σ stok × harga)</th>
+                    </tr>
+                </thead>
+                <tbody id="valuation-table-body">
+                    <!-- Rows di-render oleh InventoryView -->
+                </tbody>
+            </table>
+        </figure>
+    </article>
+
+    <!-- ============ PENERIMAAN STOK (PEMBELIAN) ============ -->
+    <details id="purchase-form-container">
+        <summary role="button" class="outline">Penerimaan Stok — Pembelian dari Supplier</summary>
+        <form id="purchase-form">
+            <label>
+                Supplier *
+                <select id="purchase-supplier" name="supplierId" required>
+                    <option value="">-- Pilih Supplier --</option>
+                </select>
+            </label>
+
+            <fieldset>
+                <legend>Item yang diterima *</legend>
+                <div id="purchase-items">
+                    <!-- Baris item ditambahkan oleh InventoryView -->
+                </div>
+                <button type="button" id="btn-add-item" class="outline">+ Tambah Item</button>
+            </fieldset>
+
+            <label>
+                Catatan
+                <input type="text" name="note" placeholder="Contoh: Restock mingguan (opsional)">
+            </label>
+
+            <p><strong>Total biaya: <span id="purchase-total">Rp 0</span></strong></p>
+
+            <div class="grid">
+                <button type="submit">Terima Stok</button>
+                <button type="reset" class="outline">Reset</button>
+            </div>
+        </form>
+    </details>
+
+    <!-- ============ RIWAYAT PEMBELIAN ============ -->
+    <article>
+        <header><strong>Riwayat Pembelian</strong></header>
+        <figure>
+            <table role="grid">
+                <thead>
+                    <tr>
+                        <th>Kode</th>
+                        <th>Tanggal</th>
+                        <th>Supplier</th>
+                        <th>Item</th>
+                        <th>Total Unit</th>
+                        <th>Total Biaya</th>
+                        <th>Catatan</th>
+                    </tr>
+                </thead>
+                <tbody id="purchase-table-body">
+                    <!-- Rows di-render oleh InventoryView -->
+                </tbody>
+            </table>
+        </figure>
+    </article>
+
+    <!-- ============ RIWAYAT PERGERAKAN STOK (LEDGER) ============ -->
+    <article>
+        <header><strong>Riwayat Pergerakan Stok</strong></header>
+        <div class="grid">
+            <select id="movement-product-filter" aria-label="Filter produk">
+                <option value="">Semua Produk</option>
+            </select>
+            <select id="movement-type-filter" aria-label="Filter tipe">
+                <option value="">Semua Tipe</option>
+                <option value="IN">IN — stok masuk</option>
+                <option value="OUT">OUT — stok keluar</option>
+                <option value="ADJUSTMENT">ADJUSTMENT — penyesuaian</option>
+            </select>
+        </div>
+        <figure>
+            <table role="grid">
+                <thead>
+                    <tr>
+                        <th>Waktu</th>
+                        <th>Produk</th>
+                        <th>Tipe</th>
+                        <th>Perubahan</th>
+                        <th>Stok</th>
+                        <th>Referensi</th>
+                        <th>Oleh</th>
+                        <th>Catatan</th>
+                    </tr>
+                </thead>
+                <tbody id="movement-table-body">
+                    <!-- Rows di-render oleh InventoryView -->
+                </tbody>
+            </table>
+        </figure>
+    </article>
+
+    <!-- ============ DIALOG PENYESUAIAN STOK ============ -->
+    <dialog id="adjust-dialog">
+        <article style="min-width: min(480px, 90vw);">
+            <header>
+                <h3 style="margin: 0;">Penyesuaian Stok (Stock Opname)</h3>
+            </header>
+
+            <div id="adjust-message" role="alert" style="display: none;"></div>
+
+            <form id="adjust-form">
+                <input type="hidden" name="productId" value="">
+                <label>
+                    Produk
+                    <input type="text" name="productName" readonly>
+                </label>
+                <div class="grid">
+                    <label>
+                        Stok saat ini
+                        <input type="text" name="currentStock" readonly>
+                    </label>
+                    <label>
+                        Stok baru (hasil hitung fisik) *
+                        <input type="number" name="newStock" required min="0">
+                    </label>
+                </div>
+                <label>
+                    Alasan penyesuaian *
+                    <input type="text" name="note" required placeholder="Contoh: barang rusak / hasil stock opname">
+                </label>
+                <footer class="grid">
+                    <button type="submit">Simpan Penyesuaian</button>
+                    <button type="button" id="btn-adjust-cancel" class="secondary outline">Batal</button>
+                </footer>
+            </form>
+        </article>
+    </dialog>
+</section>

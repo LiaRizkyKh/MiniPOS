@@ -1,0 +1,64 @@
+<section>
+    <header>
+        <hgroup>
+            <h2>Manajemen Pengguna</h2>
+            <p>Kelola akun admin & kasir (khusus Admin)</p>
+        </hgroup>
+    </header>
+
+    <div id="user-message" role="alert" style="display: none;"></div>
+
+    <div class="grid">
+        <!-- Kiri: Form -->
+        <article>
+            <header id="user-form-title">Tambah Pengguna</header>
+            <form id="user-form">
+                <input type="hidden" id="user-id" value="">
+                <label>
+                    Username
+                    <input type="text" id="user-username" placeholder="mis. kasir03">
+                </label>
+                <label>
+                    Nama Lengkap
+                    <input type="text" id="user-fullname" placeholder="Nama lengkap">
+                </label>
+                <label>
+                    Role
+                    <select id="user-role">
+                        <option value="CASHIER">CASHIER</option>
+                        <option value="ADMIN">ADMIN</option>
+                    </select>
+                </label>
+                <label>
+                    Password
+                    <input type="password" id="user-password" placeholder="Minimal 6 karakter">
+                    <small id="user-password-hint" style="display: none;">
+                        Kosongkan jika tidak ingin mengganti password.
+                    </small>
+                </label>
+                <div class="grid">
+                    <button type="submit" id="btn-user-save">Simpan</button>
+                    <button type="button" id="btn-user-cancel" class="outline secondary">Reset</button>
+                </div>
+            </form>
+        </article>
+
+        <!-- Kanan: Tabel -->
+        <article>
+            <header>Daftar Pengguna</header>
+            <table role="grid">
+                <thead>
+                    <tr>
+                        <th>Username</th>
+                        <th>Nama</th>
+                        <th>Role</th>
+                        <th>Status</th>
+                        <th></th>
+                    </tr>
+                </thead>
+                <tbody id="user-table-body">
+                </tbody>
+            </table>
+        </article>
+    </div>
+</section>

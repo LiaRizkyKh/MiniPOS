@@ -1,0 +1,28 @@
+<section class="login-panel">
+    <article>
+        <header style="text-align: center;">
+            <hgroup>
+                <h2>Mini POS</h2>
+                <p>Silakan login untuk melanjutkan</p>
+            </hgroup>
+        </header>
+
+        <div id="login-message" role="alert" style="display: none; color: var(--pico-color-red-500, red);"></div>
+
+        <form id="login-form">
+            <label>
+                Username
+                <input type="text" id="login-username" placeholder="mis. admin" autocomplete="username" required>
+            </label>
+            <label>
+                Password
+                <input type="password" id="login-password" placeholder="Password" autocomplete="current-password" required>
+            </label>
+            <button type="submit" id="btn-login">Login</button>
+        </form>
+
+        <footer>
+            <small>Akun demo: <code>admin / admin123</code> atau <code>kasir01 / kasir123</code></small>
+        </footer>
+    </article>
+</section>

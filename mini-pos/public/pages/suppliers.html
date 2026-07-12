@@ -1,0 +1,63 @@
+<section>
+    <header>
+        <hgroup>
+            <h2>Manajemen Supplier</h2>
+            <p>Kelola pemasok barang Mini POS (Topik B)</p>
+        </hgroup>
+    </header>
+
+    <details id="supplier-form-container">
+        <summary role="button" class="outline" id="supplier-form-summary">Tambah Supplier Baru</summary>
+        <form id="supplier-form">
+            <input type="hidden" id="supplier-id" name="id" value="">
+            <div class="grid">
+                <label>
+                    Nama Supplier *
+                    <input type="text" name="name" required placeholder="Contoh: PT Sumber Pangan Jaya">
+                </label>
+                <label>
+                    Kontak Person
+                    <input type="text" name="contactPerson" placeholder="Nama orang yang dihubungi">
+                </label>
+            </div>
+            <div class="grid">
+                <label>
+                    Telepon *
+                    <input type="text" name="phone" required placeholder="Contoh: 0812-3456-7890">
+                </label>
+                <label>
+                    Email
+                    <input type="email" name="email" placeholder="Contoh: sales@supplier.co.id">
+                </label>
+            </div>
+            <label>
+                Alamat
+                <textarea name="address" rows="2" placeholder="Alamat supplier (opsional)"></textarea>
+            </label>
+            <div class="grid">
+                <button type="submit">Simpan</button>
+                <button type="reset" class="outline">Reset</button>
+            </div>
+        </form>
+    </details>
+
+    <div id="supplier-message" role="alert" style="display: none;"></div>
+
+    <figure>
+        <table role="grid">
+            <thead>
+                <tr>
+                    <th>Nama</th>
+                    <th>Kontak</th>
+                    <th>Telepon</th>
+                    <th>Email</th>
+                    <th>Jumlah Pembelian</th>
+                    <th>Aksi</th>
+                </tr>
+            </thead>
+            <tbody id="supplier-table-body">
+                <!-- Rows di-render oleh SupplierView -->
+            </tbody>
+        </table>
+    </figure>
+</section>

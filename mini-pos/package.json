@@ -1,0 +1,34 @@
+{
+  "name": "mini-pos",
+  "version": "1.0.0",
+  "description": "",
+  "main": "dist/electron/main.js",
+  "scripts": {
+    "build": "tsc && tsc -p tsconfig.electron.json && npm run build:assets && npm run build:renderer",
+    "build:assets": "node -e \"const fs=require('fs'); const path=require('path'); const out=path.join('dist','database'); fs.mkdirSync(out,{recursive:true}); for (const f of ['schema.sql','seed.sql']) fs.copyFileSync(path.join('src','database',f), path.join(out,f));\"",
+    "build:renderer": "esbuild src/renderer.ts --bundle --format=iife --outfile=dist/renderer.bundle.js",
+    "start": "npm run dev:server",
+    "db:init": "npm run build && node dist/main.js",
+    "dev:server": "npm run build && node dist/server.js",
+    "dev": "npm run electron:dev",
+    "electron:dev": "npm run build && electron ."
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "devDependencies": {
+    "@types/better-sqlite3": "^7.6.13",
+    "@types/cors": "^2.8.19",
+    "@types/express": "^5.0.6",
+    "electron": "^43.0.0",
+    "esbuild": "^0.28.1",
+    "typescript": "^6.0.2"
+  },
+  "dependencies": {
+    "@picocss/pico": "^2.1.1",
+    "better-sqlite3": "^12.11.1",
+    "cors": "^2.8.6",
+    "express": "^5.2.1"
+  }
+}

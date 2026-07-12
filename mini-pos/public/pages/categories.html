@@ -1,0 +1,45 @@
+<section>
+    <header>
+        <hgroup>
+            <h2>Manajemen Kategori</h2>
+            <p>Kelola kategori produk Mini POS</p>
+        </hgroup>
+    </header>
+
+    <details id="category-form-container">
+        <summary role="button" class="outline" id="category-form-summary">Tambah Kategori Baru</summary>
+        <form id="category-form">
+            <input type="hidden" id="category-id" name="id" value="">
+            <label>
+                Nama Kategori *
+                <input type="text" name="name" required placeholder="Contoh: Makanan">
+            </label>
+            <label>
+                Deskripsi
+                <textarea name="description" rows="3" placeholder="Deskripsi kategori (opsional)"></textarea>
+            </label>
+            <div class="grid">
+                <button type="submit">Simpan</button>
+                <button type="reset" class="outline">Reset</button>
+            </div>
+        </form>
+    </details>
+
+    <div id="category-message" role="alert" style="display: none;"></div>
+
+    <figure>
+        <table role="grid">
+            <thead>
+                <tr>
+                    <th>Nama</th>
+                    <th>Deskripsi</th>
+                    <th>Jumlah Produk</th>
+                    <th>Aksi</th>
+                </tr>
+            </thead>
+            <tbody id="category-table-body">
+                <!-- Rows di-render oleh CategoryView -->
+            </tbody>
+        </table>
+    </figure>
+</section>

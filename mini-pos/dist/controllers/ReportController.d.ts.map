@@ -1,0 +1,1 @@
+{"version":3,"file":"ReportController.d.ts","sourceRoot":"","sources":["../../src/controllers/ReportController.ts"],"names":[],"mappings":"AACA,OAAO,EAAE,UAAU,EAAE,MAAM,qBAAqB,CAAC;AAMjD;;;;;;;GAOG;AACH,qBAAa,gBAAgB;IAIb,OAAO,CAAC,GAAG;IAHvB,OAAO,CAAC,IAAI,CAAa;IACzB,OAAO,CAAC,mBAAmB,CAAqB;gBAE5B,GAAG,EAAE,UAAU;YAWrB,YAAY;IAa1B,OAAO,CAAC,YAAY;CAiBvB"}

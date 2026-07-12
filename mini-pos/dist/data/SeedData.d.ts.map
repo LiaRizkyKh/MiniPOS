@@ -1,0 +1,1 @@
+{"version":3,"file":"SeedData.d.ts","sourceRoot":"","sources":["../../src/data/SeedData.ts"],"names":[],"mappings":"AAAA,OAAO,EAAE,OAAO,EAAE,MAAM,mBAAmB,CAAC;AAC5C,OAAO,EAAE,QAAQ,EAAE,MAAM,oBAAoB,CAAC;AAC9C,OAAO,EAAE,WAAW,EAAqB,MAAM,uBAAuB,CAAC;AAGvE,wBAAgB,cAAc,IAAI,QAAQ,EAAE,CAQ3C;AAGD,wBAAgB,YAAY,IAAI,OAAO,EAAE,CAexC;AAGD,wBAAgB,gBAAgB,IAAI,WAAW,EAAE,CA+GhD"}

@@ -1,0 +1,85 @@
+<section>
+    <header>
+        <hgroup>
+            <h2>Kasir — Transaksi</h2>
+            <p>Buat transaksi baru dan lihat riwayat</p>
+        </hgroup>
+    </header>
+
+    <div id="trx-message" role="alert" style="display: none;"></div>
+
+    <div class="grid">
+        <!-- Kiri: Keranjang -->
+        <article>
+            <header>Keranjang</header>
+
+            <div class="grid">
+                <label style="grid-column: span 2;">
+                    Produk
+                    <select id="trx-product-select">
+                        <option value="">-- Pilih Produk --</option>
+                    </select>
+                </label>
+                <label>
+                    Qty
+                    <input type="number" id="trx-qty" min="1" value="1">
+                </label>
+            </div>
+            <button id="trx-btn-add" class="outline">+ Tambah ke Keranjang</button>
+
+            <figure>
+                <table role="grid">
+                    <thead>
+                        <tr>
+                            <th>Produk</th>
+                            <th>Harga</th>
+                            <th>Qty</th>
+                            <th>Subtotal</th>
+                            <th></th>
+                        </tr>
+                    </thead>
+                    <tbody id="trx-cart-body">
+                        <tr>
+                            <td colspan="5" style="text-align: center;">Keranjang kosong</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </figure>
+
+            <p style="text-align: right; font-size: 1.25rem;">
+                Total: <strong id="trx-cart-total">Rp 0</strong>
+            </p>
+        </article>
+
+        <!-- Kanan: Pembayaran -->
+        <article>
+            <header>Pembayaran</header>
+
+            <p>Klik tombol di bawah untuk memilih metode pembayaran
+                (Tunai / QRIS / Transfer) lewat dialog pembayaran.</p>
+
+            <button id="trx-btn-process">💳 Proses Transaksi</button>
+
+            <pre id="trx-receipt" style="display: none; margin-top: 1rem;"></pre>
+        </article>
+    </div>
+
+    <!-- Riwayat -->
+    <article>
+        <header>Riwayat Transaksi</header>
+        <table role="grid">
+            <thead>
+                <tr>
+                    <th>Kode</th>
+                    <th>Tanggal</th>
+                    <th>Metode</th>
+                    <th>Total</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+            <tbody id="trx-history-body">
+                <!-- Rows di-render oleh TransactionView -->
+            </tbody>
+        </table>
+    </article>
+</section>
